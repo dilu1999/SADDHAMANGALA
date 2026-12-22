@@ -88,6 +88,7 @@ export const TELEDRAMAS: TeledramaWork[] = [
     roleLabel: "Scriptwriter",
     director: "Dir. Namal Sooriyabandara",
     posterImage: "/images/posters/lembert-somapala.webp",
+    youtubeId: "3QUL_6fAyIo",
   },
   {
     id: "sudu-gindara",
@@ -139,6 +140,7 @@ export const TELEDRAMAS: TeledramaWork[] = [
     roleLabel: "Scriptwriter",
     director: "Dir. Christy Shelton Fernando",
     posterImage: "/images/posters/monara-kadadhasi.webp",
+    youtubeId: "P7SKcptPEBY",
   },
   {
     id: "hansa-pihatu",
@@ -163,6 +165,7 @@ export const TELEDRAMAS: TeledramaWork[] = [
     roleLabel: "Scriptwriter, Producer",
     director: "Dir. Jayaprakash Sivagurunathan",
     posterImage: "/images/posters/kalu-kurulla.webp",
+    youtubeId: "yITzEB8yFKY",
   },
   {
     id: "sura-duthiyo",
@@ -175,6 +178,7 @@ export const TELEDRAMAS: TeledramaWork[] = [
     roleLabel: "Scriptwriter, Producer",
     director: "Dir. Jayaprakash Sivagurunathan",
     posterImage: "/images/posters/sura-duthiyo.webp",
+    youtubeId: "-BHen98RqHU",
   },
   {
     id: "haara-kotiya",
@@ -201,6 +205,7 @@ export const TELEDRAMAS: TeledramaWork[] = [
     roleLabel: "Scriptwriter, Producer",
     director: "Dir. Jayaprakash Sivagurunathan",
     posterImage: "/images/posters/kotipathiyo.webp",
+    youtubeId: "FCAXGkj5dPk",
   },
   {
     id: "sillara-samanallu",
@@ -213,6 +218,7 @@ export const TELEDRAMAS: TeledramaWork[] = [
     roleLabel: "Scriptwriter, Producer",
     director: "Dir. Sanjaya Nirmal",
     posterImage: "/images/posters/sillara-samanallu.webp",
+    youtubeId: "DcnXciOmtdY",
   },
   {
     id: "rajayogaya",
@@ -225,6 +231,7 @@ export const TELEDRAMAS: TeledramaWork[] = [
     roleLabel: "Scriptwriter, Producer",
     director: "Dir. Jayaprakash Sivagurunathan",
     posterImage: "/images/posters/rajayogaya.webp",
+    youtubeId: "BlDrq1x2f1w",
   },
   {
     id: "aganthukaya",
@@ -237,6 +244,7 @@ export const TELEDRAMAS: TeledramaWork[] = [
     roleLabel: "Scriptwriter, Producer",
     director: "Dir. Christy Shelton Fernando",
     posterImage: "/images/posters/aganthukaya.webp",
+    youtubeId: "pYh-DZZhTZ4",
   },
   {
     id: "dadayam-bambaru",
@@ -249,6 +257,7 @@ export const TELEDRAMAS: TeledramaWork[] = [
     roleLabel: "Scriptwriter, Producer",
     director: "Dir. Sanjaya Nirmal",
     posterImage: "/images/posters/dadayam-bambaru.webp",
+    youtubeId: "KffKhO8kCfc",
   },
   {
     id: "amuthu-rasikaya",
@@ -261,6 +270,7 @@ export const TELEDRAMAS: TeledramaWork[] = [
     roleLabel: "Scriptwriter, Producer",
     director: "Dir. Jayaprakash Sivagurunathan",
     posterImage: "/images/posters/amuthu-rasikaya.webp",
+    youtubeId: "U89MmcbjsAA",
   },
   {
     id: "agni-piyapath",
@@ -300,7 +310,7 @@ export const TELEDRAMAS: TeledramaWork[] = [
     roleLabel: "Scriptwriter",
     director: "Dir. Jayaprakash Sivagurunathan",
     posterImage: "/images/posters/paara-dige.webp",
-    youtubeId: "HZfifuNtXN7",
+    youtubeId: "bGCBqD-v_AA",
   },
   {
     id: "paara-vasaa-aetha",
@@ -503,41 +513,41 @@ export const GALLERY_SLOTS: GallerySlot[] = [
     slotFile: "/images/saddha-gallery-1.jpg",
     title: "NEWSROOM ERA // 1994",
     caption: "Placeholder slot 01 — Drop archival TNL / Rupavahini newsdesk photograph.",
-    fallbackVisual: "/images/newsroom-bokeh.webp",
+    fallbackVisual: "/images/gallery/gallery-newsroom.webp",
   },
   {
     id: "gal-2",
     slotFile: "/images/saddha-gallery-2.jpg",
     title: "ON SET DIRECTION",
     caption: "Placeholder slot 02 — Drop behind-the-scenes studio or teledrama frame.",
-    fallbackVisual: "/images/studio-lights.webp",
+    fallbackVisual: "/images/gallery/gallery-on-set.webp",
   },
   {
     id: "gal-3",
     slotFile: "/images/saddha-gallery-3.jpg",
     title: "ANGILI SALAKUNA ARCHIVE",
     caption: "Placeholder slot 03 — Drop investigative broadcast frame.",
-    fallbackVisual: "/images/fingerprint-hero.webp",
+    fallbackVisual: "/images/gallery/gallery-investigation.webp",
   },
   {
     id: "gal-4",
     slotFile: "/images/saddha-gallery-4.jpg",
     title: "SCRIPTWRITING DESK",
     caption: "Placeholder slot 04 — Drop script reading or production session photo.",
-    fallbackVisual: "/images/clapperboard.webp",
+    fallbackVisual: "/images/gallery/gallery-scriptwriting.webp",
   },
   {
     id: "gal-5",
     slotFile: "/images/saddha-gallery-5.jpg",
     title: "BROADCAST MICROPHONE",
     caption: "Placeholder slot 05 — Drop live presentation or commentary photo.",
-    fallbackVisual: "/images/vintage-microphone.webp",
+    fallbackVisual: "/images/gallery/gallery-broadcast-mic.webp",
   },
   {
     id: "gal-6",
     slotFile: "/images/saddha-gallery-6.jpg",
     title: "KANDY ROOTS",
     caption: "Placeholder slot 06 — Drop personal portrait or Kandy event photo.",
-    fallbackVisual: "/images/kandy-hills-night.webp",
+    fallbackVisual: "/images/gallery/gallery-kandy-night.webp",
   },
 ];

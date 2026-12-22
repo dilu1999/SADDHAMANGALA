@@ -45,7 +45,7 @@ export function ProgramsAndFilms() {
             <div className="clinical-card h-full overflow-hidden">
               <div className="relative h-44 w-full overflow-hidden border-b border-white/[0.06]">
                 <Image
-                  src="/images/vintage-microphone.webp"
+                  src="/images/sections/programs-broadcast.webp"
                   alt="Broadcast studio microphone under cool spotlight"
                   fill
                   sizes="(max-width: 1024px) 100vw, 58vw"
@@ -93,7 +93,7 @@ export function ProgramsAndFilms() {
             <div className="clinical-card h-full overflow-hidden">
               <div className="relative h-44 w-full overflow-hidden border-b border-white/[0.06]">
                 <Image
-                  src="/images/clapperboard.webp"
+                  src="/images/sections/films-cinema.webp"
                   alt="Film production slate illuminated in blue light"
                   fill
                   sizes="(max-width: 1024px) 100vw, 42vw"

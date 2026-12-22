@@ -3,7 +3,7 @@
 import { useState, type MouseEvent } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { ExternalLink, Play, Sparkles } from "lucide-react";
+import { ExternalLink, Sparkles } from "lucide-react";
 import { type TeledramaWork } from "@/data/works";
 import { NOIR_BLUR_DATA_URL } from "@/lib/blur";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
@@ -19,18 +19,25 @@ interface WorkCardProps {
 export function WorkCard({ work }: WorkCardProps) {
   const reducedMotion = useReducedMotion();
   const [tilt, setTilt] = useState({ rx: 0, ry: 0 });
-  const [playing, setPlaying] = useState(false);
 
   const canEmbed = Boolean(work.youtubeId || work.youtubePlaylistId);
   const embedSrc = work.youtubeId
-    ? `https://www.youtube.com/embed/${work.youtubeId}?autoplay=1`
+    ? `https://www.youtube.com/embed/${work.youtubeId}`
     : work.youtubePlaylistId
-      ? `https://www.youtube.com/embed/videoseries?list=${work.youtubePlaylistId}&autoplay=1`
+      ? `https://www.youtube.com/embed/videoseries?list=${work.youtubePlaylistId}`
       : null;
 
-  const thumbnailSrc = work.youtubeId
-    ? `https://i.ytimg.com/vi/${work.youtubeId}/hqdefault.jpg`
-    : work.posterImage;
+  const [imgFailed, setImgFailed] = useState(false);
+  const thumbnailSrc = work.posterImage;
+
+  // Every card gets a link: direct video / playlist when known, otherwise a YouTube search.
+  const watchHref = work.youtubeId
+    ? `https://www.youtube.com/watch?v=${work.youtubeId}`
+    : work.youtubePlaylistId
+      ? `https://www.youtube.com/playlist?list=${work.youtubePlaylistId}`
+      : `https://www.youtube.com/results?search_query=${encodeURIComponent(
+          `${work.title} ${work.channel} teledrama`
+        )}`;
 
   const handleMouseMove = (e: MouseEvent<HTMLElement>) => {
     if (reducedMotion || window.innerWidth < 1024) return;
@@ -64,22 +71,35 @@ export function WorkCard({ work }: WorkCardProps) {
       data-cursor="interactive"
     >
       {/* Poster / YouTube Thumbnail or Embedded Player */}
-      <div className="relative aspect-[4/3] w-full overflow-hidden border-b border-white/[0.06]">
-        {playing && embedSrc ? (
+      <div
+        className={`relative w-full overflow-hidden border-b border-white/[0.06] ${
+          canEmbed ? "aspect-video bg-[#050B14]" : "aspect-[4/3]"
+        }`}
+      >
+        {canEmbed && embedSrc ? (
           <iframe
             src={embedSrc}
             title={`${work.title} on YouTube`}
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
             allowFullScreen
+            loading="lazy"
             className="h-full w-full border-0"
           />
         ) : (
           <>
+            {imgFailed && (
+              <div
+                aria-hidden="true"
+                className="absolute inset-0 flex items-center justify-center bg-[radial-gradient(circle_at_50%_40%,#132944,#050B14)] px-6 text-center font-[family-name:var(--font-montserrat)] text-lg tracking-[0.2em] text-white/80 uppercase"
+              >
+                {work.title}
+              </div>
+            )}
             <Image
+              onError={() => setImgFailed(true)}
               src={thumbnailSrc}
               alt={`${work.title} (${work.yearLabel})`}
               fill
-              unoptimized={Boolean(work.youtubeId)}
               sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
               placeholder="blur"
               blurDataURL={NOIR_BLUR_DATA_URL}
@@ -90,22 +110,11 @@ export function WorkCard({ work }: WorkCardProps) {
               className="absolute inset-0 bg-gradient-to-t from-[#050B14] via-[#050B14]/35 to-transparent"
             />
 
-            {canEmbed && (
-              <button
-                type="button"
-                onClick={() => setPlaying(true)}
-                aria-label={`Play ${work.title} embedded video`}
-                className="absolute inset-0 flex items-center justify-center focus-visible:outline-2 focus-visible:outline-[#2E9BFF]"
-              >
-                <span className="flex h-12 w-12 items-center justify-center rounded-full border border-[#2E9BFF]/80 bg-[#050B14]/75 text-white shadow-[0_0_24px_rgba(46,155,255,0.45)] backdrop-blur-sm transition-transform duration-300 group-hover:scale-110 group-hover:bg-[#2E9BFF]">
-                  <Play className="ml-0.5 h-5 w-5 fill-current" aria-hidden="true" />
-                </span>
-              </button>
-            )}
           </>
         )}
 
-        {/* Top badges */}
+        {/* Top badges (poster-only cards; players show their own title bar) */}
+        {!canEmbed && (
         <div className="absolute top-3 right-3 left-3 flex items-center justify-between gap-2">
           <span className="rounded-md border border-[#2E9BFF]/40 bg-[#050B14]/80 px-2.5 py-1 font-[family-name:var(--font-montserrat)] text-[10px] font-medium tracking-[0.2em] text-[#5CB3FF] uppercase backdrop-blur-sm">
             {work.yearLabel}
@@ -118,6 +127,7 @@ export function WorkCard({ work }: WorkCardProps) {
             </span>
           )}
         </div>
+        )}
       </div>
 
       {/* Metadata block */}
@@ -125,8 +135,14 @@ export function WorkCard({ work }: WorkCardProps) {
         <div>
           <div className="flex items-center justify-between gap-2">
             <span className="font-[family-name:var(--font-montserrat)] text-[9px] tracking-[0.28em] text-[#2E9BFF] uppercase">
-              {work.channel}
+              {work.yearLabel} · {work.channel}
             </span>
+            {work.featured && (
+              <span className="inline-flex items-center gap-1 font-[family-name:var(--font-montserrat)] text-[9px] tracking-[0.22em] text-white uppercase">
+                <Sparkles className="h-3 w-3 text-[#5CB3FF]" aria-hidden="true" />
+                FEATURED
+              </span>
+            )}
           </div>
           <h3 className="mt-1.5 font-[family-name:var(--font-montserrat)] text-sm font-medium tracking-[0.16em] text-white uppercase transition-colors group-hover:text-[#5CB3FF]">
             {work.title}
@@ -141,9 +157,7 @@ export function WorkCard({ work }: WorkCardProps) {
             {work.director ?? work.channel}
           </span>
           <a
-            href={`https://www.youtube.com/results?search_query=${encodeURIComponent(
-              `${work.title} ${work.channel} teledrama`
-            )}`}
+            href={watchHref}
             target="_blank"
             rel="noopener noreferrer"
             aria-label={`Watch ${work.title} on YouTube`}
